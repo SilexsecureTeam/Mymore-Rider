@@ -1,0 +1,14 @@
+name: flutter_meetingsdk_example
+description: Example Flutter application for flutter_meetingsdk.
+publish_to: none
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+  flutter: '>=3.24.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_meetingsdk:
+    path: ../
+  flutter_webrtc: ^1.6.0

@@ -1,0 +1,30 @@
+name: flutter_meetingsdk
+version: 0.2.0+mymore1
+description: >-
+  Flutter SDK for building video meetings with DefComm Meet. Vendored copy,
+  patched to source SFU tokens from our own backend instead of the retired
+  POST /token route — see CHANGELOG.
+homepage: https://meet.defcomm.ng
+repository: https://github.com/defcommng/flutter_meetingsdk
+issue_tracker: https://github.com/defcommng/flutter_meetingsdk/issues
+license: MIT
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+  flutter: '>=3.24.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_webrtc: ^1.6.0
+  http: ^1.6.0
+  web_socket_channel: ^3.0.3
+  shared_preferences: ^2.5.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
