@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/push/push_service.dart';
 import '../../core/widgets/map_canvas.dart';
@@ -76,6 +77,18 @@ class HomeMapScreen extends ConsumerWidget {
         flow.stage == DeliveryStage.movingToPickup ||
         flow.stage == DeliveryStage.arrivedAtPickup ||
         flow.stage == DeliveryStage.rideStarted;
+
+    // Where the rider is heading now, for turn-by-turn in Google Maps.
+    final heading = switch (flow.stage) {
+      DeliveryStage.rideConfirmed ||
+      DeliveryStage.movingToPickup => order?.pickupLatLng,
+      DeliveryStage.rideStarted => order?.dropoffLatLng,
+      _ => null,
+    };
+    final navigateTo =
+        heading == null || (heading.latitude == 0 && heading.longitude == 0)
+        ? null
+        : heading;
 
     return Scaffold(
       body: Stack(
@@ -155,23 +168,69 @@ class HomeMapScreen extends ConsumerWidget {
                   // bar's own height plus a small gap is needed here.
                   flow.stage == DeliveryStage.idle ? 96 : 16,
                 ),
-                child: ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxHeight: MediaQuery.sizeOf(context).height * 0.7,
-                  ),
-                  child: SingleChildScrollView(
-                    child: _BottomContent(
-                      flow: flow,
-                      order: order,
-                      controller: controller,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    if (navigateTo != null) ...[
+                      _NavigateButton(destination: navigateTo),
+                      const SizedBox(height: 10),
+                    ],
+                    ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxHeight: MediaQuery.sizeOf(context).height * 0.6,
+                      ),
+                      child: SingleChildScrollView(
+                        child: _BottomContent(
+                          flow: flow,
+                          order: order,
+                          controller: controller,
+                        ),
+                      ),
                     ),
-                  ),
+                  ],
                 ),
               ),
             ),
           ),
         ],
       ),
+    );
+  }
+}
+
+class _NavigateButton extends StatelessWidget {
+  const _NavigateButton({required this.destination});
+
+  final LatLng destination;
+
+  Future<void> _open(BuildContext context) async {
+    final uri = Uri.https('www.google.com', '/maps/dir/', {
+      'api': '1',
+      'destination': '${destination.latitude},${destination.longitude}',
+      'travelmode': 'driving',
+      'dir_action': 'navigate',
+    });
+    var opened = false;
+    try {
+      opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {}
+    if (!opened && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text("Couldn't open Google Maps.")),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FloatingActionButton.extended(
+      heroTag: 'navigate',
+      backgroundColor: AppColors.primary,
+      foregroundColor: AppColors.surface,
+      onPressed: () => _open(context),
+      icon: const Icon(Icons.directions),
+      label: const Text('Navigate'),
     );
   }
 }
