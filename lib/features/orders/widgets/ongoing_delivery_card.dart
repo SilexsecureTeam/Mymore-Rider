@@ -55,6 +55,13 @@ class OngoingDeliveryCard extends StatelessWidget {
           ),
           const SizedBox(height: 14),
           CustomerContactRow(
+            name: order.senderName,
+            phone: order.senderPhone,
+            roleLabel: 'Sender',
+            order: order,
+          ),
+          const SizedBox(height: 16),
+          CustomerContactRow(
             name: order.customerName,
             phone: order.customerPhone,
             roleLabel: 'Receiver',

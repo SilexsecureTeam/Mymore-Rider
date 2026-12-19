@@ -10,7 +10,8 @@ const _sheetGrey = Color(0xFFEFF0EF);
 const _actionGrey = Color(0xFFEFEFEF);
 
 /// Bolt-style contact sheet for the order's sender or receiver: chat,
-/// in-app call and phone call, then the address and order number.
+/// in-app call and phone call (sender only: the in-app room is shared by
+/// the sender and rider, so the receiver is reached by phone), then the address and order number.
 Future<void> showContactSheet(
   BuildContext context, {
   required DeliveryOrder order,
@@ -194,21 +195,23 @@ class _ContactSheet extends StatelessWidget {
                     child: Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        _ContactAction(
-                          icon: Icons.chat_bubble,
-                          dots: true,
-                          label: 'Chat with\n$_role',
-                          onTap: AppConfig.inAppCallsEnabled
-                              ? () => _open(context, '/order/chat')
-                              : null,
-                        ),
-                        _ContactAction(
-                          icon: Icons.wifi_calling_3,
-                          label: 'Call $_role\nin-app',
-                          onTap: AppConfig.inAppCallsEnabled
-                              ? () => _open(context, '/order/call')
-                              : null,
-                        ),
+                        if (_isSender) ...[
+                          _ContactAction(
+                            icon: Icons.chat_bubble,
+                            dots: true,
+                            label: 'Chat with\n$_role',
+                            onTap: AppConfig.inAppCallsEnabled
+                                ? () => _open(context, '/order/chat')
+                                : null,
+                          ),
+                          _ContactAction(
+                            icon: Icons.wifi_calling_3,
+                            label: 'Call $_role\nin-app',
+                            onTap: AppConfig.inAppCallsEnabled
+                                ? () => _open(context, '/order/call')
+                                : null,
+                          ),
+                        ],
                         _ContactAction(
                           icon: Icons.call,
                           label: 'Call $_role\nby phone',

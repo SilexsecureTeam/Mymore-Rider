@@ -120,6 +120,13 @@ class _PackageVerificationScreenState
               ),
               const SizedBox(height: 24),
               CustomerContactRow(
+                name: order.senderName,
+                phone: order.senderPhone,
+                roleLabel: 'Sender',
+                order: order,
+              ),
+              const SizedBox(height: 16),
+              CustomerContactRow(
                 name: order.customerName,
                 phone: order.customerPhone,
                 roleLabel: 'Receiver',
