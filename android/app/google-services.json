@@ -1,0 +1,158 @@
+{
+  "project_info": {
+    "project_number": "1001655810039",
+    "project_id": "mymoreexpress-97720",
+    "storage_bucket": "mymoreexpress-97720.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1001655810039:android:3140f59daacbe1d28ee0f2",
+        "android_client_info": {
+          "package_name": "com.mymoreexpress.customer"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1001655810039-44pmhj0anga66h3ogcu6jccr1go59k5j.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mymoreexpress.customer",
+            "certificate_hash": "38bdb3d1cdd04baafe4a33a14d34db0cbdc5332b"
+          }
+        },
+        {
+          "client_id": "1001655810039-ijhnccn5rg1mp6cq9jo3n52secpa2ukc.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mymoreexpress.customer",
+            "certificate_hash": "d3fa9756587239bb40eba5aea5f0d3ff86683d59"
+          }
+        },
+        {
+          "client_id": "1001655810039-2194gb98ut5h3pr4ks44bqcl663lh0ug.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCUI_5GaSiEnStSB8vf_vfx3pK8vA8x9z0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1001655810039-2194gb98ut5h3pr4ks44bqcl663lh0ug.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1001655810039-4u7ofvo42alv4a14lm091r82m4f6jm10.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mymoreexpress.customer"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1001655810039:android:e9fba632ec529bc58ee0f2",
+        "android_client_info": {
+          "package_name": "com.mymoreexpress.rider"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1001655810039-e0phitn248k34cmiqqtagt9nbmumq952.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mymoreexpress.rider",
+            "certificate_hash": "d3fa9756587239bb40eba5aea5f0d3ff86683d59"
+          }
+        },
+        {
+          "client_id": "1001655810039-ivt8a65puv2cehq3pvvpv1u1opk8uasr.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mymoreexpress.rider",
+            "certificate_hash": "1f26249c62a0a18276f684d30c155260298c2468"
+          }
+        },
+        {
+          "client_id": "1001655810039-2194gb98ut5h3pr4ks44bqcl663lh0ug.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCUI_5GaSiEnStSB8vf_vfx3pK8vA8x9z0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1001655810039-2194gb98ut5h3pr4ks44bqcl663lh0ug.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1001655810039-4u7ofvo42alv4a14lm091r82m4f6jm10.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mymoreexpress.customer"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1001655810039:android:9828fe93282c6a5a8ee0f2",
+        "android_client_info": {
+          "package_name": "mymore.vercel.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1001655810039-vb3cjvo9s3thepbksfb4b5fqqcb94eht.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "mymore.vercel.app",
+            "certificate_hash": "d3fa9756587239bb40eba5aea5f0d3ff86683d59"
+          }
+        },
+        {
+          "client_id": "1001655810039-2194gb98ut5h3pr4ks44bqcl663lh0ug.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCUI_5GaSiEnStSB8vf_vfx3pK8vA8x9z0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1001655810039-2194gb98ut5h3pr4ks44bqcl663lh0ug.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1001655810039-4u7ofvo42alv4a14lm091r82m4f6jm10.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.mymoreexpress.customer"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
