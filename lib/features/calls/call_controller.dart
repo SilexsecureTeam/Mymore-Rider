@@ -78,7 +78,7 @@ class CallController extends StateNotifier<CallState> {
     if (!mic.isGranted) {
       state = state.copyWith(
         phase: CallPhase.failed,
-        errorMessage: 'Microphone access is needed to call your customer.',
+        errorMessage: 'Microphone access is needed to call the sender.',
       );
       return;
     }

@@ -8,8 +8,8 @@ import '../../data/models/order.dart';
 import 'call_controller.dart';
 import 'chat_screen.dart';
 
-/// Full-screen in-app voice call with the order's customer, replacing the
-/// old `tel:` call button on the pickup/ongoing-delivery/verification cards.
+/// Full-screen in-app voice call with the order's sender (who shares the
+/// DefComm room with the rider), replacing the old `tel:` call button.
 class InCallScreen extends ConsumerStatefulWidget {
   const InCallScreen({super.key, required this.order});
 
@@ -40,7 +40,7 @@ class _InCallScreenState extends ConsumerState<InCallScreen> {
 
   /// Fallback when in-app calling fails: open the normal phone dialer.
   Future<void> _callByPhone() async {
-    final cleaned = widget.order.customerPhone.replaceAll(RegExp(r'[^\d+]'), '');
+    final cleaned = widget.order.senderPhone.replaceAll(RegExp(r'[^\d+]'), '');
     final number = cleaned.startsWith('0') && cleaned.length == 11
         ? '+234${cleaned.substring(1)}'
         : cleaned.startsWith('234')
@@ -66,7 +66,9 @@ class _InCallScreenState extends ConsumerState<InCallScreen> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(callControllerProvider(_orderId));
-    final customerName = widget.order.customerName;
+    final senderName = widget.order.senderName.trim().isEmpty
+        ? 'Sender'
+        : widget.order.senderName;
 
     String statusLabel;
     switch (state.phase) {
@@ -102,15 +104,15 @@ class _InCallScreenState extends ConsumerState<InCallScreen> {
                 radius: 56,
                 backgroundColor: AppColors.primaryDark,
                 child: Text(
-                  customerName.trim().isEmpty
+                  senderName.trim().isEmpty
                       ? '?'
-                      : customerName.trim()[0].toUpperCase(),
+                      : senderName.trim()[0].toUpperCase(),
                   style: const TextStyle(color: Colors.white, fontSize: 36),
                 ),
               ),
               const SizedBox(height: 20),
               Text(
-                customerName,
+                senderName,
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 22,
@@ -134,7 +136,7 @@ class _InCallScreenState extends ConsumerState<InCallScreen> {
                   ),
                 ),
               if (state.phase == CallPhase.failed &&
-                  (widget.order.customerPhone).trim().isNotEmpty)
+                  widget.order.senderPhone.trim().isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.fromLTRB(32, 8, 32, 0),
                   child: OutlinedButton.icon(
@@ -178,7 +180,8 @@ class _InCallScreenState extends ConsumerState<InCallScreen> {
               TextButton.icon(
                 onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute(
-                    builder: (_) => ChatScreen(order: widget.order),
+                    builder: (_) =>
+                        ChatScreen(order: widget.order, fromCall: true),
                   ),
                 ),
                 icon: const Icon(

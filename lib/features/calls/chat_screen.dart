@@ -4,13 +4,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_colors.dart';
 import '../../data/models/order.dart';
 import 'call_controller.dart';
+import 'in_call_screen.dart';
 
-/// Text chat with the order's customer, over the same DefComm room as the
+/// Text chat with the order's sender, over the same DefComm room as the
 /// voice call (joins muted if no call is already active).
 class ChatScreen extends ConsumerStatefulWidget {
-  const ChatScreen({super.key, required this.order});
+  const ChatScreen({
+    super.key,
+    required this.order,
+    this.fromCall = false,
+  });
 
   final DeliveryOrder order;
+  final bool fromCall;
 
   @override
   ConsumerState<ChatScreen> createState() => _ChatScreenState();
@@ -58,18 +64,28 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(callControllerProvider(_orderId));
-    final customerName = widget.order.customerName;
+    final senderName = widget.order.senderName.trim().isEmpty
+        ? 'Sender'
+        : widget.order.senderName;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(customerName),
+        title: Text(senderName),
         actions: [
           IconButton(
             tooltip: 'Call',
             icon: const Icon(Icons.call_outlined),
             onPressed: () {
-              ref.read(callControllerProvider(_orderId).notifier).start();
-              Navigator.of(context).pop();
+              if (widget.fromCall) {
+                ref.read(callControllerProvider(_orderId).notifier).start();
+                Navigator.of(context).pop();
+              } else {
+                Navigator.of(context).pushReplacement(
+                  MaterialPageRoute(
+                    builder: (_) => InCallScreen(order: widget.order),
+                  ),
+                );
+              }
             },
           ),
         ],
@@ -138,7 +154,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
                       minLines: 1,
                       maxLines: 4,
                       decoration: const InputDecoration(
-                        hintText: 'Message your customer',
+                        hintText: 'Message the sender',
                       ),
                       onSubmitted: (_) => _send(),
                     ),

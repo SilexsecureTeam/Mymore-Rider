@@ -120,6 +120,13 @@ class DeliveryOrder {
       return nestedLng != 0 ? nestedLng : data.doubleOrZero(flatLngKey);
     }
 
+    String _firstNonEmpty(List<String?> candidates) {
+      for (final value in candidates) {
+        if (value != null && value.trim().isNotEmpty) return value.trim();
+      }
+      return '';
+    }
+
     return DeliveryOrder(
       assignedRiderId:
           data.stringOrNull('assigned_rider_id') ??
@@ -156,10 +163,16 @@ class DeliveryOrder {
           dropoff.stringOrNull('note') ??
           data.stringOrNull('package_notes') ??
           data.stringOrEmpty('dropoff_note'),
-      senderName:
-          sender.stringOrNull('name') ?? data.stringOrEmpty('sender_name'),
-      senderPhone:
-          sender.stringOrNull('phone') ?? data.stringOrEmpty('sender_phone'),
+      senderName: _firstNonEmpty([
+        sender.stringOrNull('name'),
+        data.stringOrNull('sender_name'),
+        customer.stringOrNull('name'),
+      ]),
+      senderPhone: _firstNonEmpty([
+        sender.stringOrNull('phone'),
+        data.stringOrNull('sender_phone'),
+        customer.stringOrNull('phone'),
+      ]),
       customerName:
           data.stringOrNull('receiver_name') ??
           customer.stringOrNull('name') ??
